@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import { ArrowRight, Sparkle, ShieldCheck, Infinity as InfinityIcon } from 'lucide-react';
 import AnimatedSection from '../components/AnimatedSection';
 import SiteHeader from '../components/SiteHeader';
@@ -50,45 +52,6 @@ const defaultCertifications = [
   'IFRS COMPLIANCE ACCREDITED',
 ];
 
-const defaultTeam = [
-  {
-    id: 'team-1',
-    slug: 'marcus-sterling',
-    name: 'Marcus Sterling',
-    roleTitle: 'Managing Director & CEO',
-    shortBio:
-      'Over 30 years of experience in cross-border capital markets and global regulatory strategy, advising Fortune 500 boards on institutional risk.',
-    imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=85',
-  },
-  {
-    id: 'team-2',
-    slug: 'elena-moretti',
-    name: 'Elena Moretti',
-    roleTitle: 'Head of Global Regulatory',
-    shortBio:
-      'Formerly a senior advisor at the European Central Bank, specializing in cross-border compliance and systemic risk frameworks.',
-    imageUrl: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=500&q=85',
-  },
-  {
-    id: 'team-3',
-    slug: 'david-chen',
-    name: 'David Chen',
-    roleTitle: 'Chief Investment Officer',
-    shortBio:
-      'Directing global portfolio strategy and macro-economic forecasting for institutional clients across four continents.',
-    imageUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=85',
-  },
-  {
-    id: 'team-4',
-    slug: 'sarah-whitaker',
-    name: 'Sarah Whitaker',
-    roleTitle: 'Global Head of Partners',
-    shortBio:
-      'Expert in multi-stakeholder engagement and international partnership structuring across emerging and developed markets.',
-    imageUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=85',
-  },
-];
-
 const defaultOffices = [
   { id: 'office-1', city: 'London', fullAddress: '1 Cornhill, London, EC3V 3ND, UK', isHeadquarters: true },
   { id: 'office-2', city: 'New York', fullAddress: '350 Fifth Avenue, New York, NY 10118, USA', isHeadquarters: false },
@@ -114,14 +77,19 @@ export default async function AboutPage() {
   const team = dbTeam;
   const offices = dbOffices;
 
-  // Extract CMS page sections
-  const whoWeAreSec = cms.sectionMap['who-we-are'];
+  // Extract CMS page sections (support both snake_case and kebab-case keys)
+  const heroSec = cms.sectionMap['hero'];
+  const whoWeAreSec = cms.sectionMap['who_we_are'] || cms.sectionMap['who-we-are'];
+  const timelineSec = cms.sectionMap['timeline'];
   const valuesSec = cms.sectionMap['values'];
-  const whyChooseSec = cms.sectionMap['why-choose'];
+  const whyChooseSec = cms.sectionMap['why_choose'] || cms.sectionMap['why-choose'];
   const awardsSec = cms.sectionMap['awards'];
+  const officesSec = cms.sectionMap['offices'];
   const ctaSec = cms.sectionMap['cta'];
 
-  const valuesItems = (valuesSec?.content as Array<[string, string]>) || defaultValues;
+  const valuesItems = Array.isArray(valuesSec?.content) && valuesSec.content.length > 0
+    ? (valuesSec.content as Array<[string, string]>)
+    : defaultValues;
   const awardsItems = (awardsSec?.content as any)?.awards || defaultAwards;
   const certificationsItems = (awardsSec?.content as any)?.certifications || defaultCertifications;
 
@@ -131,17 +99,18 @@ export default async function AboutPage() {
 
       {/* HERO */}
       <AnimatedSection className="mx-auto flex max-w-7xl flex-col justify-center px-6 pb-16 pt-10 lg:px-10">
-        <p className="font-mono text-xs tracking-[.18em] text-slate-500 uppercase">{hero.eyebrow || 'ABOUT PSC GLOBAL'}</p>
+        <p className="font-mono text-xs tracking-[.18em] text-slate-500 uppercase">{heroSec?.eyebrow || hero.eyebrow || 'ABOUT PSC GLOBAL'}</p>
         <h1 className="mt-4 max-w-5xl font-serif text-6xl leading-[1.02] tracking-[-.045em] sm:text-7xl">
-          {hero.heading || 'Building Trust Through Expertise, Integrity and Long Term Partnerships.'}
+          {heroSec?.title || hero.heading || 'Building Trust Through Expertise, Integrity and Long Term Partnerships.'}
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 lg:text-lg">
-          {hero.subheading ||
+          {heroSec?.subtitle ||
+            hero.subheading ||
             'For over two decades, PSC Global has served as the trusted advisory partner to institutions navigating the most consequential decisions of their global expansion.'}
         </p>
         <img
           className="mt-8 h-[340px] w-full object-cover sm:h-[500px]"
-          src={hero.imageUrl || 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85'}
+          src={heroSec?.imageUrl || hero.imageUrl || 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85'}
           alt="PSC Global office"
         />
       </AnimatedSection>
@@ -170,7 +139,11 @@ export default async function AboutPage() {
         </div>
       </AnimatedSection>
 
-      <LegacyScroll />
+      <LegacyScroll
+        eyebrow={timelineSec?.eyebrow || undefined}
+        title={timelineSec?.title || undefined}
+        subtitle={timelineSec?.subtitle || undefined}
+      />
 
       {/* VISION & VALUES */}
       <AnimatedSection className="mx-auto flex max-w-7xl flex-col justify-center border-t border-slate-200 px-6 py-20 lg:px-10">
@@ -240,6 +213,7 @@ export default async function AboutPage() {
       </AnimatedSection>
 
       {/* TEAM */}
+      {team.length > 0 && (
       <AnimatedSection className="mx-auto flex max-w-7xl flex-col justify-center border-t border-slate-200 px-6 py-20 lg:px-10">
         <div className="flex items-end justify-between">
           <h2 className="max-w-lg font-serif text-5xl lg:text-6xl">
@@ -266,16 +240,17 @@ export default async function AboutPage() {
           ))}
         </div>
       </AnimatedSection>
+      )}
 
       {/* GLOBAL PRESENCE */}
       <AnimatedSection className="flex items-center border-t border-slate-700/60 bg-navy text-white" id="offices">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-2 lg:px-10">
           <div>
-            <p className="font-mono text-xs tracking-[.18em] text-sky-200">GLOBAL PRESENCE</p>
-            <h2 className="mt-4 font-serif text-5xl lg:text-6xl">A Local Approach. At Scale.</h2>
+            <p className="font-mono text-xs tracking-[.18em] text-sky-200">{officesSec?.eyebrow || 'GLOBAL PRESENCE'}</p>
+            <h2 className="mt-4 font-serif text-5xl lg:text-6xl">{officesSec?.title || 'A Local Approach. At Scale.'}</h2>
             <p className="mt-6 max-w-sm text-base leading-7 text-slate-300 lg:text-lg">
-              We&apos;re strategically positioned across the world&apos;s most vital financial hubs, ensuring that our expertise is
-              always within reach.
+              {officesSec?.subtitle ||
+                "We're strategically positioned across the world's most vital financial hubs, ensuring that our expertise is always within reach."}
             </p>
             {offices.map((o) => (
               <div className="mt-4 flex flex-col border-b border-slate-700/80 pb-3" key={o.id}>

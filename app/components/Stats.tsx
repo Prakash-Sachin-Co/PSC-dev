@@ -11,13 +11,6 @@ interface StatData {
   iconName?: string | null;
 }
 
-const defaultStats: StatData[] = [
-  { id: 1, label: 'YEARS OF EXPERIENCE', value: 22, suffix: '+', iconName: 'Clock' },
-  { id: 2, label: 'CLIENTS WORLDWIDE', value: 1000, suffix: '+', iconName: 'Users' },
-  { id: 3, label: 'COUNTRIES PRESENT', value: 15, suffix: '+', iconName: 'Globe2' },
-  { id: 4, label: 'EXPERTS & CONSULTANTS', value: 250, suffix: '+', iconName: 'CheckCircle2' },
-];
-
 const ICON_MAP: Record<string, any> = {
   Clock,
   Users,
@@ -100,7 +93,7 @@ export default function Stats({ data }: { data?: StatData[] }) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [start, setStart] = useState(false);
 
-  const items = data && data.length > 0 ? data : defaultStats;
+  const items = data || [];
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -119,6 +112,10 @@ export default function Stats({ data }: { data?: StatData[] }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  if (items.length === 0) {
+    return null;
+  }
 
   return (
     <section

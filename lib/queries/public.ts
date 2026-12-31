@@ -199,33 +199,7 @@ export async function getPublicTeamMembers() {
     console.error('Error querying teamMembers:', err);
   }
 
-  // Fallback Team Array
-  return [
-    {
-      id: 1,
-      name: 'Vance Spencer',
-      slug: 'vance-spencer',
-      roleTitle: 'Managing Partner',
-      category: 'partner',
-      specialty: 'Tax Policy',
-      focusArea: 'Tax Policy & Cross-Border M&A',
-      location: 'London / Singapore',
-      email: 'v.spencer@pscglobal.com',
-      yearsExperience: '22',
-      shortBio: 'Vance leads the global tax practice, advising Fortune 500 corporations on international tax structuring and transfer pricing dispute resolution.',
-      quote: 'Navigating regulatory ambiguity requires foresight, technical precision, and unwavering integrity.',
-      imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop',
-      sortOrder: 1,
-      isPublished: true,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-      longBioSections: null,
-      expertise: [
-        { id: 1, title: 'International Tax Structuring', iconName: 'Scale', description: 'Designing compliant cross-border holding structures.' },
-        { id: 2, title: 'Transfer Pricing Disputes', iconName: 'Shield', description: 'Representing clients before international tax tribunals.' },
-      ],
-    },
-  ];
+  return [];
 }
 
 export async function getPublicTeamMemberBySlug(slug: string) {

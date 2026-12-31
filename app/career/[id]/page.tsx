@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import { ArrowLeft, ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';

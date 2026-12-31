@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import { ArrowLeft, Calendar, Clock, Download, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';

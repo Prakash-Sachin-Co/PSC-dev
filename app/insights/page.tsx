@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import AnimatedSection from '../components/AnimatedSection';
 import SiteHeader from '../components/SiteHeader';
@@ -35,7 +37,6 @@ export default async function InsightsPage() {
 
   const insights = dbInsights;
   const featured = insights.find((a: any) => a.isFeatured) || insights[0];
-  const otherArticles = insights.filter((a: any) => a.id !== featured?.id);
 
   return (
     <main id="top">
@@ -101,7 +102,7 @@ export default async function InsightsPage() {
 
       {/* FILTERS + GRID */}
       <AnimatedSection id="articles" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-        <InsightsGrid articles={otherArticles} />
+        <InsightsGrid articles={insights} />
       </AnimatedSection>
 
       {/* REGULATORY UPDATES */}

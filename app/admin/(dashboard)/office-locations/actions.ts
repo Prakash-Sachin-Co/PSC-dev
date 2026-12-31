@@ -43,6 +43,9 @@ export async function createOfficeLocationAction(data: any) {
     .returning();
 
   revalidatePath('/admin/office-locations');
+  revalidatePath('/contact');
+  revalidatePath('/about');
+  revalidatePath('/', 'layout');
   return created;
 }
 
@@ -58,6 +61,9 @@ export async function updateOfficeLocationAction(id: number, data: any) {
     .returning();
 
   revalidatePath('/admin/office-locations');
+  revalidatePath('/contact');
+  revalidatePath('/about');
+  revalidatePath('/', 'layout');
   return updated;
 }
 
@@ -66,6 +72,9 @@ export async function deleteOfficeLocationAction(id: number) {
 
   await db.delete(officeLocations).where(eq(officeLocations.id, id));
   revalidatePath('/admin/office-locations');
+  revalidatePath('/contact');
+  revalidatePath('/about');
+  revalidatePath('/', 'layout');
   return { success: true };
 }
 
@@ -78,5 +87,8 @@ export async function toggleOfficePublishAction(id: number, isPublished: boolean
     .where(eq(officeLocations.id, id));
 
   revalidatePath('/admin/office-locations');
+  revalidatePath('/contact');
+  revalidatePath('/about');
+  revalidatePath('/', 'layout');
   return { success: true };
 }

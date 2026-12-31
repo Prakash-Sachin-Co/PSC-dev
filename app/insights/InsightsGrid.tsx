@@ -4,11 +4,13 @@ import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
-const filters = ['ALL INSIGHTS', 'ARTICLES', 'PUBLICATIONS', 'JUDGEMENTS', 'WEBINARS'];
+const filters = ['ALL INSIGHTS', 'ARTICLES', 'PUBLICATIONS', 'JUDGEMENTS', 'WEBINARS', 'REGULATORY UPDATES'];
 
 function matchesFilter(art: any, filter: string) {
   if (filter === 'ALL INSIGHTS') return true;
   const type = (art.contentType || '').toUpperCase();
+  if (filter === 'PUBLICATIONS') return type === 'RESEARCH' || type === 'PUBLICATION';
+  if (filter === 'REGULATORY UPDATES') return type === 'REGULATORY_UPDATE' || type === 'REGULATORY UPDATE';
   return `${type}S` === filter || type === filter;
 }
 

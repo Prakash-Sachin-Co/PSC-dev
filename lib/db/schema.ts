@@ -97,7 +97,7 @@ export const siteSettings = pgTable('site_settings', {
 
 export const mediaFiles = pgTable('media_files', {
   id: serial('id').primaryKey(),
-  publicId: varchar('public_id', { length: 500 }).notNull().unique(),
+  publicId: varchar('cloudinary_id', { length: 500 }).notNull().unique(),
   url: varchar('url', { length: 1000 }).notNull(),
   resourceType: varchar('resource_type', { length: 20 }).notNull().default('image'),
   originalName: varchar('original_name', { length: 500 }),

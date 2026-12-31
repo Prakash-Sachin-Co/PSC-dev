@@ -18,36 +18,12 @@ export interface TestimonialItem {
   avatar?: string;
 }
 
-const defaultTestimonials: TestimonialItem[] = [
-  {
-    quote:
-      'PSC Global has been instrumental in our expansion across three continents. Their integrated approach to tax and legal simplified what would have otherwise been a logistical nightmare.',
-    name: 'Jonathan Walters',
-    role: 'CEO, TechStream Industries',
-    avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80',
-  },
-  {
-    quote:
-      'The depth of regulatory expertise across every market we entered gave our board the confidence to move fast without cutting corners.',
-    name: 'Priya Anand',
-    role: 'CFO, Meridian Logistics',
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80',
-  },
-  {
-    quote:
-      'PSC Global didn\u2019t just advise us through our merger \u2014 they anticipated every regulatory hurdle before it became a problem.',
-    name: 'David Chen',
-    role: 'Managing Director, Halcyon Capital',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80',
-  },
-];
-
 const INTERVAL_MS = 5000;
 
 export default function Testimonial({ data }: { data?: TestimonialItem[] }) {
   const [index, setIndex] = useState(0);
 
-  const list = data && data.length > 0 ? data : defaultTestimonials;
+  const list = data || [];
 
   useEffect(() => {
     if (list.length <= 1) return;
@@ -56,6 +32,10 @@ export default function Testimonial({ data }: { data?: TestimonialItem[] }) {
     }, INTERVAL_MS);
     return () => clearInterval(timer);
   }, [list.length]);
+
+  if (list.length === 0) {
+    return null;
+  }
 
   const rawActive = list[index] || list[0];
   const active = {

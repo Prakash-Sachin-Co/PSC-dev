@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import AnimatedSection from '../components/AnimatedSection';
 import SiteHeader from '../components/SiteHeader';
@@ -39,18 +41,6 @@ const defaultClosingPoints = [
   ['Trusted Relationships', 'Built on discretion, rigor, and long-term partnership, we are the quiet force behind sustained corporate excellence.'],
 ];
 
-const defaultTeam = [
-  { id: 1, slug: 'julian-vance', name: 'Dr. Julian Vance', roleTitle: 'Founder & CEO', category: 'leadership', shortBio: 'With over three decades of experience in structural economics, Dr. Vance has advised four of the world’s top ten sovereign wealth funds.', imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=85' },
-  { id: 2, slug: 'helena-thorne', name: 'Helena Thorne', roleTitle: 'Partner, Digital Transformation', category: 'leadership', shortBio: 'Helena leads our transformation labs, bridging the gap between legacy infrastructure and emergent AI-driven business models.', imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=85' },
-  { id: 3, slug: 'marcus-oh', name: 'Marcus Oh', roleTitle: 'Principal, Global Logistics', category: 'leadership', shortBio: 'Marcus specializes in complex logistics and supply chain optimization, having managed projects exceeding $4B in annual spend.', imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=85' },
-  { id: 4, slug: 'sarah-jenkins', name: 'Sarah Jenkins', roleTitle: 'Partner, Tax Strategy', category: 'leadership', shortBio: 'Sarah advises multinational clients on cross-border tax structuring and long-term fiscal planning.', imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=85' },
-  { id: 5, slug: 'eleanor-vance', name: 'Eleanor Vance', roleTitle: 'Senior Partner', specialty: 'Corporate Law', category: 'partner', shortBio: 'Eleanor leads our corporate law practice, specializing in complex M&A and governance structuring.', imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=85' },
-  { id: 6, slug: 'david-chen', name: 'David Chen', roleTitle: 'Partner', specialty: 'Risk & Assurance', category: 'partner', shortBio: 'David oversees audit and compliance engagements for institutional clients across global markets.', imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=85' },
-  { id: 7, slug: 'amira-rossi', name: 'Amira Rossi', roleTitle: 'Partner', specialty: 'Business Advisory', category: 'partner', shortBio: 'Amira advises growth-stage enterprises on operational strategy and organizational design.', imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=85' },
-  { id: 8, slug: 'robert-sterling', name: 'Robert Sterling', roleTitle: 'Senior Advisor, Global Markets', category: 'mentor', shortBio: 'Robert brings over 40 years of institutional experience guiding Fortune 500 companies through complex market transitions and cross-border expansions.', imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=85' },
-  { id: 9, slug: 'evelyn-hayes', name: 'Dr. Evelyn Hayes', roleTitle: 'Senior Advisor, Regulatory Affairs', category: 'mentor', shortBio: 'A former chief regulator, Dr. Hayes advises our structural teams on anticipating policy shifts and building resilient compliance frameworks.', imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=85' },
-];
-
 export default async function OurTeamPage() {
   const [hero, dbTeam, dbPracticeAreas, cms] = await Promise.all([
     getPublicHeroSection('team'),
@@ -59,7 +49,7 @@ export default async function OurTeamPage() {
     getPageCMS('team'),
   ]);
 
-  const team = dbTeam.length > 0 ? dbTeam : defaultTeam;
+  const team = dbTeam;
   const leadership = team.filter((m) => m.category === 'leadership');
   const partnersList = team.filter((m) => m.category === 'partner');
   const mentors = team.filter((m) => m.category === 'mentor' || m.category === 'advisor');
@@ -186,7 +176,7 @@ export default async function OurTeamPage() {
       )}
 
       {/* LEADERSHIP */}
-      {leadershipSec?.isVisible !== false && (
+      {leadershipSec?.isVisible !== false && (leadership.length > 0 || team.length > 0) && (
         <AnimatedSection id="leadership" className="mx-auto max-w-7xl border-t border-slate-200 px-6 py-24 lg:px-10">
           <div className="flex items-center justify-between">
             <h2 className="font-serif text-5xl text-ink lg:text-6xl">{leadershipSec?.title || 'Leadership'}</h2>

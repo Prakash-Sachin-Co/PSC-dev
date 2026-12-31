@@ -104,6 +104,8 @@ export async function createInsightAction(data: any) {
   });
 
   revalidatePath('/admin/insights');
+  revalidatePath('/insights');
+  revalidatePath(`/insights/${created.slug}`);
   revalidatePath('/');
   return created;
 }
@@ -140,6 +142,8 @@ export async function updateInsightAction(id: number, data: any) {
 
   revalidatePath('/admin/insights');
   revalidatePath(`/admin/insights/${id}`);
+  revalidatePath('/insights');
+  revalidatePath(`/insights/${updated.slug}`);
   revalidatePath('/');
   return updated;
 }
@@ -156,6 +160,7 @@ export async function deleteInsightAction(id: number) {
   });
 
   revalidatePath('/admin/insights');
+  revalidatePath('/insights');
   revalidatePath('/');
   return { success: true };
 }
@@ -169,6 +174,7 @@ export async function toggleInsightPublishAction(id: number, isPublished: boolea
     .where(eq(insightsArticles.id, id));
 
   revalidatePath('/admin/insights');
+  revalidatePath('/insights');
   revalidatePath('/');
   return { success: true };
 }
@@ -182,6 +188,7 @@ export async function toggleInsightFeaturedAction(id: number, isFeatured: boolea
     .where(eq(insightsArticles.id, id));
 
   revalidatePath('/admin/insights');
+  revalidatePath('/insights');
   revalidatePath('/');
   return { success: true };
 }

@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import AnimatedSection from '../components/AnimatedSection';
 import SiteHeader from '../components/SiteHeader';

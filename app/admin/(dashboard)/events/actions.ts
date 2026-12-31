@@ -96,6 +96,9 @@ export async function createEventAction(data: any) {
     .returning();
 
   revalidatePath('/admin/events');
+  revalidatePath('/events');
+  revalidatePath(`/events/${created.slug}`);
+  revalidatePath('/');
   return created;
 }
 
@@ -120,6 +123,9 @@ export async function updateEventAction(id: number, data: any) {
 
   revalidatePath('/admin/events');
   revalidatePath(`/admin/events/${id}`);
+  revalidatePath('/events');
+  revalidatePath(`/events/${updated.slug}`);
+  revalidatePath('/');
   return updated;
 }
 
@@ -128,6 +134,8 @@ export async function deleteEventAction(id: number) {
 
   await db.delete(events).where(eq(events.id, id));
   revalidatePath('/admin/events');
+  revalidatePath('/events');
+  revalidatePath('/');
   return { success: true };
 }
 
@@ -140,6 +148,8 @@ export async function toggleEventPublishAction(id: number, isPublished: boolean)
     .where(eq(events.id, id));
 
   revalidatePath('/admin/events');
+  revalidatePath('/events');
+  revalidatePath('/');
   return { success: true };
 }
 
@@ -152,6 +162,8 @@ export async function toggleEventFeaturedAction(id: number, isFeatured: boolean)
     .where(eq(events.id, id));
 
   revalidatePath('/admin/events');
+  revalidatePath('/events');
+  revalidatePath('/');
   return { success: true };
 }
 

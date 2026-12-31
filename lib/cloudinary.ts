@@ -11,10 +11,18 @@ import 'server-only';
 import { v2 as cloudinary } from 'cloudinary';
 import { CLOUDINARY_FOLDERS, type CloudinaryFolder } from '@/lib/constants/cloudinary';
 
+export function isCloudinaryConfigured(): boolean {
+  return Boolean(
+    process.env.CLOUDINARY_CLOUD_NAME &&
+      process.env.CLOUDINARY_API_KEY &&
+      process.env.CLOUDINARY_API_SECRET
+  );
+}
+
 cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'placeholder',
-  api_key: process.env.CLOUDINARY_API_KEY || 'placeholder',
-  api_secret: process.env.CLOUDINARY_API_SECRET || 'placeholder',
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || '',
+  api_key: process.env.CLOUDINARY_API_KEY || '',
+  api_secret: process.env.CLOUDINARY_API_SECRET || '',
   secure: true,
 });
 

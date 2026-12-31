@@ -62,5 +62,6 @@ export async function updateSiteSettingsAction(data: any) {
   }
 
   revalidatePath('/admin/settings');
+  revalidatePath('/', 'layout');
   return updated;
 }

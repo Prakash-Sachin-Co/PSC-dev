@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -168,7 +170,7 @@ export default async function PracticeAreasPage() {
     getPublicStats(),
   ]);
 
-  const practices = dbPractices.length > 0 ? dbPractices : defaultPractices;
+  const practices = dbPractices;
   const scenarios = defaultScenarios;
 
   // Extract structured CMS section values safely

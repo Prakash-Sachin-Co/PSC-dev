@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import { Briefcase, FileText, Globe, Landmark, ShieldCheck, Tags, CheckCircle2 } from 'lucide-react';
 import AnimatedSection from '../../components/AnimatedSection';
 import SiteHeader from '../../components/SiteHeader';

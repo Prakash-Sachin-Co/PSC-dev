@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import SiteHeader from '../../components/SiteHeader';
 import Footer from '../../components/Footer';
 import Link from 'next/link';
