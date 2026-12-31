@@ -9,28 +9,11 @@ interface SectorsProps {
   data?: Industry[] | null;
 }
 
-const defaultSectors = [
-  [
-    'Logistics & Manufacturing',
-    'https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=700&q=70',
-  ],
-  [
-    'Financial Services',
-    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=70',
-  ],
-  [
-    'Technology & Media',
-    'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70',
-  ],
-  [
-    'Healthcare & Pharma',
-    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=70',
-  ],
-];
-
 export default function Sectors({ data }: SectorsProps) {
-  const hasDbData = data && data.length > 0;
   const cardRef = useStaggerAnimation<HTMLDivElement>('article');
+  if (!data || data.length === 0) {
+    return null;
+  }
 
   return (
     <AnimatedSection id="sectors" className="flex min-h-screen items-center bg-navy text-white">
@@ -57,36 +40,24 @@ export default function Sectors({ data }: SectorsProps) {
           </div>
         </div>
         <div ref={cardRef} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {hasDbData
-            ? data.slice(0, 4).map((ind) => {
-                const img =
-                  ind.imageUrl ||
-                  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=70';
-                return (
-                  <article
-                    className="flex h-[62vh] min-h-[380px] items-end bg-cover bg-center p-5 grayscale transition duration-200 ease-out hover:-translate-y-0.5 hover:grayscale-0"
-                    style={{
-                      backgroundImage: `linear-gradient(0deg,rgba(0,18,38,.95),rgba(0,18,38,.08)),url(${img})`,
-                    }}
-                    key={ind.id}
-                  >
-                    <Link href={`/industries/${ind.slug}`} className="block w-full">
-                      <span className="font-serif text-2xl leading-tight sm:text-[28px]">{ind.name}</span>
-                    </Link>
-                  </article>
-                );
-              })
-            : defaultSectors.map(([title, image]) => (
-                <article
-                  className="flex h-[62vh] min-h-[380px] items-end bg-cover bg-center p-5 grayscale transition duration-200 ease-out hover:-translate-y-0.5 hover:grayscale-0"
-                  style={{
-                    backgroundImage: `linear-gradient(0deg,rgba(0,18,38,.95),rgba(0,18,38,.08)),url(${image})`,
-                  }}
-                  key={title as string}
-                >
-                  <span className="font-serif text-2xl leading-tight sm:text-[28px]">{title}</span>
-                </article>
-              ))}
+          {data.slice(0, 4).map((ind) => {
+            const img =
+              ind.imageUrl ||
+              'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=70';
+            return (
+              <article
+                className="flex h-[62vh] min-h-[380px] items-end bg-cover bg-center p-5 grayscale transition duration-200 ease-out hover:-translate-y-0.5 hover:grayscale-0"
+                style={{
+                  backgroundImage: `linear-gradient(0deg,rgba(0,18,38,.95),rgba(0,18,38,.08)),url(${img})`,
+                }}
+                key={ind.id}
+              >
+                <Link href={`/industries/${ind.slug}`} className="block w-full">
+                  <span className="font-serif text-2xl leading-tight sm:text-[28px]">{ind.name}</span>
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </div>
     </AnimatedSection>

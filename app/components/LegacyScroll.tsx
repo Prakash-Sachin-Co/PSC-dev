@@ -16,7 +16,13 @@ const legacy = [
 // Height of the pinned viewport while the horizontal scroll plays out.
 const STICKY_HEIGHT = 420;
 
-export default function LegacyScroll() {
+interface LegacyScrollProps {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+export default function LegacyScroll({ eyebrow, title, subtitle }: LegacyScrollProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const clipRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -67,8 +73,9 @@ export default function LegacyScroll() {
         style={{ height: `${STICKY_HEIGHT}px` }}
       >
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-          <p className="font-mono text-[10px] tracking-[.18em] text-sky-200">THE LEGACY</p>
-          <h2 className="mt-4 font-serif text-4xl">22 Years of Excellence</h2>
+          <p className="font-mono text-[10px] tracking-[.18em] text-sky-200">{eyebrow || 'THE LEGACY'}</p>
+          <h2 className="mt-4 font-serif text-4xl">{title || '22 Years of Excellence'}</h2>
+          {subtitle && <p className="mt-2 max-w-xl text-sm text-slate-300">{subtitle}</p>}
         </div>
 
         <div ref={clipRef} className="mx-auto mt-10 w-full max-w-7xl overflow-hidden px-6 lg:px-10">

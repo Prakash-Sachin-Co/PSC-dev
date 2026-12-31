@@ -43,6 +43,7 @@ export async function createNavItemAction(data: any) {
     .returning();
 
   revalidatePath('/admin/navigation');
+  revalidatePath('/', 'layout');
   return created;
 }
 
@@ -58,6 +59,7 @@ export async function updateNavItemAction(id: number, data: any) {
     .returning();
 
   revalidatePath('/admin/navigation');
+  revalidatePath('/', 'layout');
   return updated;
 }
 
@@ -66,6 +68,7 @@ export async function deleteNavItemAction(id: number) {
 
   await db.delete(navItems).where(eq(navItems.id, id));
   revalidatePath('/admin/navigation');
+  revalidatePath('/', 'layout');
   return { success: true };
 }
 
@@ -78,5 +81,6 @@ export async function toggleNavItemActiveAction(id: number, isActive: boolean) {
     .where(eq(navItems.id, id));
 
   revalidatePath('/admin/navigation');
+  revalidatePath('/', 'layout');
   return { success: true };
 }

@@ -1,7 +1,5 @@
-'use client';
-
 import Link from 'next/link';
-
+import { getPublicSiteSettings } from '@/lib/queries/public';
 import PublicNewsletterForm from './PublicNewsletterForm';
 
 const footerLinks = [
@@ -11,7 +9,7 @@ const footerLinks = [
       { name: 'Practice Areas', href: '/practice-areas' },
       { name: 'Industries', href: '/industries' },
       { name: 'CC Capital Advisory', href: '/gcc' },
-      { name: 'Events & Seminars', href: '/event' },
+      { name: 'Events & Seminars', href: '/events' },
     ],
   },
   {
@@ -31,7 +29,12 @@ const legalLinks = [
   { name: 'Cookie Policy', href: '#' },
 ];
 
-export default function Footer() {
+export default async function Footer() {
+  const settings = await getPublicSiteSettings();
+  const siteNameParts = (settings.siteName || 'PSC Global').trim().split(/\s+/);
+  const firstWord = siteNameParts[0] || 'PSC';
+  const restWords = siteNameParts.slice(1).join(' ') || 'Global';
+
   return (
     <footer className="bg-[#07110f] px-6 py-14 text-white lg:px-10">
       <style>{`
@@ -49,17 +52,16 @@ export default function Footer() {
       `}</style>
 
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-4">
-
         {/* Logo & Description */}
         <div>
           <Link href="/" className="psc-footer-logo">
-            <span>PSC</span>
-            <span>Global</span>
+            <span>{firstWord}</span>
+            <span>{restWords}</span>
           </Link>
 
           <p className="mt-4 text-sm leading-6 text-slate-400">
-            Architectural excellence in strategic advisory, cross-border
-            compliance, tax policy, and legal governance.
+            {settings.footerDescription ||
+              'Architectural excellence in strategic advisory, cross-border compliance, tax policy, and legal governance.'}
           </p>
         </div>
 
@@ -99,7 +101,8 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-3 border-t border-slate-700/80 pt-5 text-[10px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
         <span>
-          © {new Date().getFullYear()} PSC Global Firm. All rights reserved.
+          {settings.copyrightText ||
+            `© ${new Date().getFullYear()} ${settings.siteName || 'PSC Global'}. All rights reserved.`}
         </span>
 
         <div className="flex gap-5">

@@ -10,11 +10,27 @@
  */
 import { type NextRequest, NextResponse } from 'next/server';
 import { requireEditor } from '@/lib/auth/permissions';
-import { uploadMedia } from '@/lib/services/media';
+import { uploadMedia, listMedia } from '@/lib/services/media';
 import { CLOUDINARY_FOLDERS } from '@/lib/cloudinary';
 import type { CloudinaryFolder } from '@/lib/cloudinary';
 
 const VALID_FOLDERS = Object.values(CLOUDINARY_FOLDERS) as string[];
+
+export async function GET() {
+  try {
+    await requireEditor();
+  } catch {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const files = await listMedia();
+    return NextResponse.json({ files });
+  } catch (error) {
+    console.error('[UploadAPI] Failed to list media:', error);
+    return NextResponse.json({ error: 'Failed to load media library' }, { status: 500 });
+  }
+}
 
 export async function POST(request: NextRequest) {
   // 1. Require authentication

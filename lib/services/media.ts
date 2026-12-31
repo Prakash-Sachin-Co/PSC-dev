@@ -6,7 +6,7 @@
  * This is SERVER-ONLY.
  */
 import 'server-only';
-import { cloudinary, type CloudinaryFolder } from '@/lib/cloudinary';
+import { cloudinary, isCloudinaryConfigured, type CloudinaryFolder } from '@/lib/cloudinary';
 import { validateMediaFile } from '@/lib/validation/media';
 import { db } from '@/lib/db';
 import { mediaFiles } from '@/lib/db/schema';
@@ -51,6 +51,14 @@ export async function uploadMedia(
     return { success: false, error: validation.error! };
   }
 
+  if (!isCloudinaryConfigured()) {
+    return {
+      success: false,
+      error:
+        'Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in environment variables.',
+    };
+  }
+
   // 2. Upload to Cloudinary
   try {
     const base64 = buffer.toString('base64');
@@ -80,6 +88,7 @@ export async function uploadMedia(
     return {
       success: true,
       publicId: result.public_id,
+      cloudinaryId: result.public_id,
       url: result.secure_url,
       resourceType: validation.resourceType!,
       sizeBytes: buffer.length,

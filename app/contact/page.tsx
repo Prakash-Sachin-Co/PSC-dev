@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import {
   ArrowRight,
   Briefcase,
@@ -20,6 +22,7 @@ import {
   getPublicOfficeLocations,
   getPublicFaqs,
   getPublicTeamMembers,
+  getPublicSiteSettings,
   buildPageMetadata,
 } from '@/lib/queries/public';
 
@@ -51,13 +54,6 @@ const steps = [
   ['04', 'Engagement Plan', 'A structured proposal outlining scope, timeline, and deliverables.'],
 ];
 
-const defaultOffices = [
-  { id: 'london', city: 'London', isHeadquarters: true, fullAddress: '30 St Mary Axe, London, EC3A 8BF, United Kingdom', phone: '+44 20 7946 0958', email: 'london@pscglobal.com' },
-  { id: 'newyork', city: 'New York', isHeadquarters: false, fullAddress: '405 Lexington Avenue, New York, NY 10174, USA', phone: '+1 212 555 0148', email: 'newyork@pscglobal.com' },
-  { id: 'singapore', city: 'Singapore', isHeadquarters: false, fullAddress: '1 Raffles Place, Singapore 048616', phone: '+65 6408 0500', email: 'singapore@pscglobal.com' },
-  { id: 'dubai', city: 'Dubai', isHeadquarters: false, fullAddress: 'DIFC, Gate Building, Dubai, UAE', phone: '+971 4 401 9600', email: 'dubai@pscglobal.com' },
-];
-
 const officeCoordinates: Record<string, [number, number]> = {
   London: [-0.1276, 51.5072],
   'New York': [-74.006, 40.7128],
@@ -66,31 +62,18 @@ const officeCoordinates: Record<string, [number, number]> = {
   Dubai: [55.2708, 25.2048],
 };
 
-const defaultFaqs = [
-  { id: '1', question: 'How quickly can I expect a response?', answer: 'Our partners typically respond within one business day of receiving your submission.' },
-  { id: '2', question: 'Do you offer a free initial consultation?', answer: 'Yes, all exploratory consultations are complimentary and carry no obligation to proceed.' },
-  { id: '3', question: 'Which regions do you operate in?', answer: 'We operate across London, New York, Singapore, and Dubai, with a network extending to 15+ countries.' },
-  { id: '4', question: 'Are virtual meetings available?', answer: 'Yes, we offer secure video consultations for clients who are unable to meet in person.' },
-];
-
-const defaultTeam = [
-  { id: '1', slug: 'julian-vance', name: 'Dr. Julian Vance', roleTitle: 'Managing Partner', category: 'partner', shortBio: 'With over three decades of experience in structural economics, Dr. Vance has advised four of the world’s top ten sovereign wealth funds.', imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=85', focusArea: 'Structural Economics & Governance' },
-  { id: '2', slug: 'helena-thorne', name: 'Helena Thorne', roleTitle: 'Chief Strategy Officer', category: 'partner', shortBio: 'Helena leads our transformation labs, bridging the gap between legacy infrastructure and emergent AI-driven business models.', imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=85', focusArea: 'Digital Transformation' },
-  { id: '3', slug: 'marcus-oh', name: 'Marcus Oh', roleTitle: 'Head of Operations', category: 'leadership', shortBio: 'Marcus specializes in complex logistics and supply chain optimization, having managed projects exceeding $4B in annual spend.', imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=85', focusArea: 'Global Operations' },
-  { id: '4', slug: 'sarah-whitaker', name: 'Sarah Whitaker', roleTitle: 'Global Head of Partners', category: 'leadership', shortBio: 'Expert in multi-stakeholder engagement and international partnership development across emerging markets.', imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=85', focusArea: 'Partner Relations' },
-];
-
 export default async function ContactPage() {
-  const [hero, dbOffices, dbFaqs, dbTeam] = await Promise.all([
+  const [hero, dbOffices, dbFaqs, dbTeam, siteSettings] = await Promise.all([
     getPublicHeroSection('contact'),
     getPublicOfficeLocations(),
     getPublicFaqs('contact'),
     getPublicTeamMembers(),
+    getPublicSiteSettings(),
   ]);
 
-  const offices = dbOffices.length > 0 ? dbOffices : defaultOffices;
-  const faqs = dbFaqs.length > 0 ? dbFaqs : defaultFaqs;
-  const team = dbTeam.length > 1 ? dbTeam : defaultTeam;
+  const offices = dbOffices;
+  const faqs = dbFaqs;
+  const team = dbTeam;
 
   return (
     <main id="top">
@@ -159,12 +142,21 @@ export default async function ContactPage() {
       </AnimatedSection>
 
       {/* GLOBAL OFFICES */}
+      {offices.length > 0 && (
       <AnimatedSection className="border-t border-slate-700/60 bg-navy px-6 py-20 text-white lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
           <div>
             <p className="max-w-xs text-base leading-7 text-slate-300">
-              Architectural Excellence in Consulting. Redefining the structural integrity of global business since 1988.
+              {siteSettings?.tagline || 'Architectural Excellence in Consulting. Redefining the structural integrity of global business since 1988.'}
             </p>
+            {siteSettings?.contactEmailGeneral && (
+              <a
+                href={`mailto:${siteSettings.contactEmailGeneral}`}
+                className="mt-3 inline-block text-sm text-sky-300 underline hover:text-white"
+              >
+                {siteSettings.contactEmailGeneral}
+              </a>
+            )}
             <OfficeMap
               offices={offices}
               coordinates={officeCoordinates}
@@ -191,6 +183,7 @@ export default async function ContactPage() {
           </div>
         </div>
       </AnimatedSection>
+      )}
 
       {/* CONTACT FORM */}
       <AnimatedSection id="contact-form" className="border-t border-slate-200 bg-[#fdf9f8] px-6 py-20 lg:px-10">
@@ -241,6 +234,7 @@ export default async function ContactPage() {
       </AnimatedSection>
 
       {/* TEAM LEADERSHIP */}
+      {team.length > 0 && (
       <AnimatedSection id="leadership" className="mx-auto max-w-7xl border-t border-slate-200 px-6 py-20 lg:px-10">
         <h2 className="text-center font-serif text-5xl text-ink lg:text-6xl">Speak Directly With Our Leadership</h2>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -264,6 +258,7 @@ export default async function ContactPage() {
           ))}
         </div>
       </AnimatedSection>
+      )}
 
       {/* FAQS */}
       {faqs.length > 0 && (

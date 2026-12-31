@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -26,109 +28,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const defaultEvents = [
-  {
-    id: 'ev1',
-    slug: 'navigating-indias-changing-regulatory-landscape',
-    title: 'The 2025 Global Capital Flows & Regulatory Outlook',
-    description: 'An executive briefing on anticipated shifts in cross-border investment strategies, emerging regulatory frameworks in key jurisdictions, and strategies for capital preservation in a volatile macroeconomic environment.',
-    eventType: 'WEBINAR',
-    status: 'upcoming',
-    isFeatured: true,
-    date: '2024-10-24',
-    timeStart: '10:00 AM',
-    timeEnd: '12:00 PM',
-    timezone: 'EST',
-    location: 'Microsoft Teams',
-    registrationUrl: '/contact',
-    agendaUrl: null,
-    agenda: [
-      { id: 'a1', timeLabel: '10:00 AM', title: 'Opening Remarks', description: 'Macroeconomic context setting and introduction.' },
-      { id: 'a2', timeLabel: '10:15 AM', title: 'Regulatory Update', description: 'Analysis of upcoming compliance shifts in major markets.' },
-      { id: 'a3', timeLabel: '10:45 AM', title: 'Industry Perspectives', description: 'Sector-specific implications of capital flow adjustments.' },
-      { id: 'a4', timeLabel: '11:15 AM', title: 'Panel Discussion', description: 'Strategic responses to the 2025 outlook.' },
-      { id: 'a5', timeLabel: '11:45 AM', title: 'Q&A', description: 'Audience questions and concluding thoughts.' },
-    ],
-  },
-  {
-    id: 'ev2',
-    slug: 'emerging-markets-southeast-asian-corridor',
-    title: 'Emerging Markets: The Southeast Asian Corridor',
-    description: 'Strategic entry points and risk mitigation for expansion into rapid-growth ASEAN economies.',
-    eventType: 'SEMINAR',
-    status: 'upcoming',
-    isFeatured: false,
-    date: '2024-11-12',
-    timeStart: '09:00 AM',
-    timeEnd: '11:00 AM',
-    duration: '2 HOURS',
-    timezone: 'SGT',
-    location: 'Singapore',
-    registrationUrl: '/contact',
-    agenda: [],
-  },
-  {
-    id: 'ev3',
-    slug: 'data-privacy-global-compliance-architecture',
-    title: 'Data Privacy & Global Compliance Architecture',
-    description: 'Structuring multinational operations to adhere to fragmented data sovereignty laws.',
-    eventType: 'WEBINAR',
-    status: 'upcoming',
-    isFeatured: false,
-    date: '2024-11-28',
-    timeStart: '11:00 AM',
-    timeEnd: '12:30 PM',
-    duration: '90 MINS',
-    timezone: 'GMT',
-    location: 'Virtual',
-    registrationUrl: '/contact',
-    agenda: [],
-  },
-  {
-    id: 'ev4',
-    slug: 'cross-border-tax-strategies-2025',
-    title: 'Cross-Border Tax Strategies for 2025',
-    description: 'Navigating BEPS 2.0 implementation and optimization strategies for corporate treasuries.',
-    eventType: 'ROUNDTABLE',
-    status: 'upcoming',
-    isFeatured: false,
-    date: '2024-12-05',
-    timeStart: '02:00 PM',
-    timeEnd: '05:00 PM',
-    duration: '3 HOURS',
-    timezone: 'GMT',
-    location: 'London',
-    registrationUrl: '/contact',
-    agenda: [],
-  },
-];
-
-const defaultSpeakers = [
-  { name: 'Eleanor Vance', role: 'Managing Partner, Global Strategy', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=85' },
-  { name: 'Marcus Chen', role: 'Head of Regulatory Compliance', image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=85' },
-  { name: 'David Sterling', role: 'Senior Economic Advisor', image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=85' },
-  { name: 'Sarah Jenkins', role: 'Partner, Tax Strategy', image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=85' },
-];
-
-const defaultArchive = [
-  {
-    id: 'pa1',
-    date: 'Sep 15, 2024',
-    title: 'Global M&A Trends in Technology',
-    description: 'Analyzing recent consolidation waves in the global tech sector and implications for deal structuring.',
-    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=85',
-    recordingUrl: '/contact',
-  },
-  {
-    id: 'pa2',
-    date: 'Aug 28, 2024',
-    title: 'Navigating ESG Compliance Mandates',
-    description: 'Practical strategies for aligning corporate reporting with evolving European and US ESG frameworks.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=85',
-    recordingUrl: '/contact',
-  },
-];
-
 const continueReading = [
   { tag: 'INSIGHT · CAPITAL MARKETS', title: 'Navigating Currency Volatility in Cross-Border Transactions', href: '/insights' },
   { tag: 'REPORT · REGULATORY', title: 'The 2024 Global Sanctions Compliance Review', href: '/insights' },
@@ -152,7 +51,15 @@ export default async function EventsPage() {
   const featured = events.find((e: any) => e.isFeatured) || events[0];
   const upcomingList = events.filter((e: any) => e.status === 'upcoming' && e.id !== featured?.id);
   const pastList = events.filter((e: any) => e.status === 'past');
-  const archive = pastList.length > 0 ? pastList : defaultArchive;
+  const archive = pastList;
+  const speakers = (featured?.speakers || []).map((s: any) => ({
+    name: s.externalSpeakerName || s.name || 'Speaker',
+    role: s.externalSpeakerRole || s.role || '',
+    image:
+      s.externalSpeakerImageUrl ||
+      s.imageUrl ||
+      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=85',
+  }));
 
   return (
     <main id="top">
@@ -284,13 +191,14 @@ export default async function EventsPage() {
       )}
 
       {/* SPEAKERS */}
+      {speakers.length > 0 && (
       <AnimatedSection className="bg-slate-50 px-6 py-20 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <p className="flex items-center gap-3 font-mono text-xs tracking-[.18em] text-slate-500 uppercase">
             <span className="h-px w-6 bg-slate-400" /> Meet the Speakers
           </p>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {defaultSpeakers.map((speaker) => (
+            {speakers.map((speaker: any) => (
               <div key={speaker.name} className="group">
                 <div className="relative overflow-hidden">
                   <img
@@ -315,6 +223,7 @@ export default async function EventsPage() {
           </div>
         </div>
       </AnimatedSection>
+      )}
 
       {/* MORE UPCOMING EVENTS */}
       <AnimatedSection id="upcoming" className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
@@ -327,6 +236,7 @@ export default async function EventsPage() {
       </AnimatedSection>
 
       {/* EVENT ARCHIVE */}
+      {archive.length > 0 && (
       <AnimatedSection className="border-t border-slate-200 px-6 py-20 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center justify-between">
@@ -370,6 +280,7 @@ export default async function EventsPage() {
           </div>
         </div>
       </AnimatedSection>
+      )}
 
       {/* CONTINUE READING / RELATED PRACTICE AREAS */}
       <AnimatedSection className="border-t border-slate-200 bg-slate-50 px-6 py-20 lg:px-10">

@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import { Building2, Landmark, Scale, Users, ArrowRight } from 'lucide-react';
 import { Suspense } from 'react';
 import AnimatedSection from '../components/AnimatedSection';

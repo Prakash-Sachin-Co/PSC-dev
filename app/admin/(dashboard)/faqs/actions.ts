@@ -49,6 +49,7 @@ export async function createFaqAction(data: any) {
     .returning();
 
   revalidatePath('/admin/faqs');
+  revalidatePath('/', 'layout');
   return created;
 }
 
@@ -64,6 +65,7 @@ export async function updateFaqAction(id: number, data: any) {
     .returning();
 
   revalidatePath('/admin/faqs');
+  revalidatePath('/', 'layout');
   return updated;
 }
 
@@ -72,6 +74,7 @@ export async function deleteFaqAction(id: number) {
 
   await db.delete(faqs).where(eq(faqs.id, id));
   revalidatePath('/admin/faqs');
+  revalidatePath('/', 'layout');
   return { success: true };
 }
 
@@ -84,5 +87,6 @@ export async function toggleFaqPublishAction(id: number, isPublished: boolean) {
     .where(eq(faqs.id, id));
 
   revalidatePath('/admin/faqs');
+  revalidatePath('/', 'layout');
   return { success: true };
 }

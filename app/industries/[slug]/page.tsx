@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
